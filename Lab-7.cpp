@@ -2,24 +2,27 @@
 #include <string>
 using namespace std;
 
-string* reverseArray(string *arr, int size); {
+// Function to reverse array
+string* reverseArray(string *arr, int size) {
     for (int i = 0; i < size / 2; i++) {
-        
+        string temp = *(arr + i);
+        *(arr + i) = *(arr + (size - 1 - i));
+        *(arr + (size - 1 - i)) = temp;
     }
     return arr;
 }
 
-//Function to display array
+// Function to display array
 void displayArray(string *arr, int size) {
     for (int i = 0; i < size; i++) {
-        cout << *(arr + i) << " "
+        cout << *(arr + i) << " ";
     }
     cout << endl;
 }
 
 int main() {
     const int SIZE = 5;
-    string *names = new string{SIZE};
+    string *names = new string[SIZE];
 
     // Fill array
     *names = "Janet";
@@ -33,7 +36,7 @@ int main() {
 
     reverseArray(names, SIZE);
 
-    cout << "Reversed array; ";
+    cout << "Reversed array: ";
     displayArray(names, SIZE);
 
     delete[] names;
