@@ -2,29 +2,40 @@
 #include <string>
 using namespace std;
 
-string* reverseArray(string *arr, int size);
-void displayArray(string *arr, int size);
-
-// Function definitions
-string* reverseArray(string *arr, int size) {
-    // TODO: reverse elements
-    return arr; // placeholder
+string* reverseArray(string *arr, int size); {
+    for (int i = 0; i < size / 2; i++) {
+        
+    }
+    return arr;
 }
 
+//Function to display array
 void displayArray(string *arr, int size) {
-    // TODO: output elements
+    for (int i = 0; i < size; i++) {
+        cout << *(arr + i) << " "
+    }
+    cout << endl;
 }
 
 int main() {
     const int SIZE = 5;
+    string *names = new string{SIZE};
 
-    // TODO: dynamically allocate array and fill with names
-    string *names = nullptr;
+    // Fill array
+    *names = "Janet";
+    *(names + 1) = "Jeffe";
+    *(names + 2) = "Jin";
+    *(names + 3) = "Joe";
+    *(names + 4) = "Junio";
 
-    // TODO: output original array
-    // TODO: reverse array
-    // TODO: output reversed array
+    cout << "Original array: ";
+    displayArray(names, SIZE);
 
-    // TODO: free memory
+    reverseArray(names, SIZE);
+
+    cout << "Reversed array; ";
+    displayArray(names, SIZE);
+
+    delete[] names;
     return 0;
 }
